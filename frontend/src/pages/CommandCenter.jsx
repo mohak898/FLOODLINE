@@ -8,7 +8,7 @@ import SimBadge from '../components/SimBadge'
 
 const TILE_URL =
   import.meta.env.VITE_MAP_TILE_URL ||
-  'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+  'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
 
 function makeNodeIcon(state, isSimulated) {
   const color = statusColor(state)
@@ -64,7 +64,7 @@ export default function CommandCenter() {
         <MapContainer center={[12.9716, 77.5946]} zoom={12} className="h-full w-full">
           <TileLayer
             url={TILE_URL}
-            attribution="&copy; OpenStreetMap contributors &copy; CARTO"
+            attribution="&copy; OpenStreetMap contributors"
           />
           {showPatches && mapState.patches && (
             <GeoJSON
